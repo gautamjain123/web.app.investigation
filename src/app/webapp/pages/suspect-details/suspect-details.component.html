@@ -29,15 +29,23 @@
       <div class="legend-item"><span class="dot travel"></span> Travel / Transit</div>
     </div>
   </div>
-
+  <!-- DATE FILTER -->
+<div class="filter-section">
+  <label>Select Day:</label>
+  <select [(ngModel)]="selectedDay" (change)="onDayChange()">
+    <option value="all">All Days</option>
+    <option *ngFor="let day of availableDays" [value]="day">
+      Day {{ day }}
+    </option>
+  </select>
+</div>
   <!-- MAP -->
   <div id="map" class="map-container"></div>
 
   <!-- TABLE SECTION -->
   <div class="table-section">
 
-    <div *ngFor="let day of [1,2,3]" class="day-card">
-
+<div *ngFor="let day of filteredDays" class="day-card">
       <div class="day-header">
         Day {{ day }} Movement Log
       </div>

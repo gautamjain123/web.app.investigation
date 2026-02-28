@@ -128,3 +128,21 @@ td {
 .tag.warehouse { background: #111827; color: white; }
 .tag.suspicious { background: #ef4444; color: white; }
 .tag.travel { background: #3b82f6; color: white; }
+.filter-section {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  label {
+    font-weight: 600;
+  }
+
+  select {
+    background: #1e293b;
+    color: white;
+    border: 1px solid #334155;
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+}
