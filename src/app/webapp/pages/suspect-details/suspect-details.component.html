@@ -1,0 +1,97 @@
+<div class="portal-wrapper">
+
+  <!-- HEADER -->
+  <div class="portal-header">
+    <div>
+      <button class="btn btn-outline-danger mb-3" [routerLink]="''">← Back to Dashboard</button>
+      <h1>National Investigation Intelligence Portal</h1>
+      <p>Movement Surveillance & Activity Analysis</p>
+    </div>
+
+    <div class="risk-badge" [ngClass]="suspect?.risk?.toLowerCase()">
+      {{ suspect?.risk }} Risk
+    </div>
+  </div>
+
+  <!-- SUSPECT INFO -->
+  <div class="suspect-card">
+    <div>
+      <h2>{{ suspect?.name }}</h2>
+      <p><strong>Base City:</strong> {{ suspect?.baseCity }}</p>
+    </div>
+
+    <div class="legend">
+      <h4>Legend</h4>
+      <div class="legend-item"><span class="dot home"></span> Home</div>
+      <div class="legend-item"><span class="dot atm"></span> ATM Activity</div>
+      <div class="legend-item"><span class="dot warehouse"></span> Warehouse / Industrial</div>
+      <div class="legend-item"><span class="dot suspicious"></span> Suspicious / Finance</div>
+      <div class="legend-item"><span class="dot travel"></span> Travel / Transit</div>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div id="map" class="map-container"></div>
+
+  <!-- TABLE SECTION -->
+  <div class="table-section">
+
+    <div *ngFor="let day of [1,2,3]" class="day-card">
+
+      <div class="day-header">
+        Day {{ day }} Movement Log
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Location</th>
+            <th>Category</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let movement of suspect?.days[day]">
+
+            <td>{{ movement.time }}</td>
+
+            <td>{{ movement.place }}</td>
+
+            <td>
+              <span
+                class="tag"
+                [ngClass]="{
+                  home: movement.place.toLowerCase().includes('home'),
+                  atm: movement.place.toLowerCase().includes('atm'),
+                  warehouse: movement.place.toLowerCase().includes('warehouse') || movement.place.toLowerCase().includes('industrial') || movement.place.toLowerCase().includes('storage'),
+                  suspicious: movement.place.toLowerCase().includes('suspicious') || movement.place.toLowerCase().includes('finance') || movement.place.toLowerCase().includes('meeting'),
+                  travel: !(movement.place.toLowerCase().includes('home') ||
+                            movement.place.toLowerCase().includes('atm') ||
+                            movement.place.toLowerCase().includes('warehouse') ||
+                            movement.place.toLowerCase().includes('industrial') ||
+                            movement.place.toLowerCase().includes('storage') ||
+                            movement.place.toLowerCase().includes('suspicious') ||
+                            movement.place.toLowerCase().includes('finance') ||
+                            movement.place.toLowerCase().includes('meeting'))
+                }"
+              >
+                {{
+                  movement.place.toLowerCase().includes('home') ? 'Home' :
+                  movement.place.toLowerCase().includes('atm') ? 'ATM' :
+                  movement.place.toLowerCase().includes('warehouse') || movement.place.toLowerCase().includes('industrial') || movement.place.toLowerCase().includes('storage') ? 'Warehouse' :
+                  movement.place.toLowerCase().includes('suspicious') || movement.place.toLowerCase().includes('finance') || movement.place.toLowerCase().includes('meeting') ? 'Suspicious' :
+                  'Travel'
+                }}
+              </span>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

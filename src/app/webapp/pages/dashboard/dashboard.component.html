@@ -1,0 +1,77 @@
+<div class="dashboard-wrapper">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="welcome-section">
+      <h2>Welcome Back, Officer</h2>
+      <p>Investigation Monitoring System</p>
+    </div>
+
+    <div class="officer-info">
+      <div class="badge">ID: OFF-IND-2026</div>
+      <div class="status">● System Active</div>
+        <button class="logout-btn " (click)="logout()">
+    Logout
+  </button>
+      <div class="time">{{ currentTime }}</div>
+    </div>
+  </div>
+
+  <!-- STATISTICS CARDS -->
+  <div class="stats-grid">
+    <div class="stat-card high">
+      <h3>{{ highRiskCount }}</h3>
+      <p>High Risk Suspects</p>
+    </div>
+
+    <div class="stat-card medium">
+      <h3>{{ mediumRiskCount }}</h3>
+      <p>Medium Risk Suspects</p>
+    </div>
+
+    <div class="stat-card low">
+      <h3>{{ lowRiskCount }}</h3>
+      <p>Low Risk Suspects</p>
+    </div>
+
+    <div class="stat-card total">
+      <h3>{{ suspects.length }}</h3>
+      <p>Total Active Surveillance</p>
+    </div>
+  </div>
+
+  <!-- SUSPECT GRID -->
+  <div class="section-title">Active Suspects</div>
+
+  <div class="card-container">
+
+    <div *ngFor="let suspect of suspects"
+         class="card"
+         [ngClass]="suspect.risk.toLowerCase()"
+         (click)="openSuspect(suspect.id)">
+
+      <div class="card-top">
+        <div class="avatar " style="color: #fff;">
+          {{ suspect.name.charAt(0) }}
+        </div>
+
+        <span class="risk-badge" [ngClass]="suspect.risk.toLowerCase()">
+          {{ suspect.risk }} Risk
+        </span>
+      </div>
+
+      <div class="card-body">
+        <h3>{{ suspect.name }}</h3>
+        <p><strong>Age:</strong> {{ suspect.age }}</p>
+        <p><strong>Case ID:</strong> IND-SUS-00{{ suspect.id }}</p>
+      </div>
+
+      <div class="card-footer">
+        View Intelligence Report →
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
